@@ -43,7 +43,7 @@ export default function VideoCard({ video }: { video: VideoLite }) {
             </div>
           )}
           <div className="absolute inset-0 bg-gradient-to-t from-ink-900 via-ink-900/20 to-transparent" />
-          <span className="absolute left-1/2 top-1/2 grid h-14 w-14 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-brand-500/95 text-white shadow-[0_0_40px_-6px_rgba(255,45,58,.9)] transition group-hover:scale-110">
+          <span className="absolute left-1/2 top-1/2 grid h-11 w-11 -translate-x-1/2 min-[480px]:h-14 min-[480px]:w-14 -translate-y-1/2 place-items-center rounded-full bg-brand-500/95 text-white shadow-[0_0_40px_-6px_rgba(255,45,58,.9)] transition group-hover:scale-110">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" className="ml-0.5">
               <path d="M8 5.2v13.6a1 1 0 0 0 1.53.85l10.2-6.8a1 1 0 0 0 0-1.7L9.53 4.35A1 1 0 0 0 8 5.2Z" />
             </svg>
@@ -52,8 +52,8 @@ export default function VideoCard({ video }: { video: VideoLite }) {
             {video.source_type === 'youtube' ? 'YouTube' : 'Uploaded'}
           </span>
         </div>
-        <div className="p-4">
-          <h3 className="line-clamp-2 text-[15px] font-bold text-white transition group-hover:text-brand-300">
+        <div className="p-3 min-[480px]:p-4">
+          <h3 className="line-clamp-2 text-sm font-bold text-white transition group-hover:text-brand-300 min-[480px]:text-[15px]">
             {video.title}
           </h3>
           {video.description && (

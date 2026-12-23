@@ -23,9 +23,9 @@ export default function BeatGrid({
   }
 
   return (
-    <div className={layout === 'list' ? 'grid gap-3' : 'grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4'}>
+    <div className={layout === 'list' ? 'grid gap-3' : 'grid grid-cols-2 gap-3 min-[480px]:gap-4 sm:gap-5 lg:grid-cols-3 xl:grid-cols-4'}>
       {beats.map((beat, index) => (
-        <Reveal key={beat.id} delay={Math.min(index * 55, 380)}>
+        <Reveal key={beat.id} className="h-full" delay={Math.min(index * 55, 380)}>
           <BeatCard beat={beat} layout={layout} />
         </Reveal>
       ))}
