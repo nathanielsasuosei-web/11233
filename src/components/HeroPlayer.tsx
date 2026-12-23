@@ -180,7 +180,7 @@ export default function HeroPlayer({
     <div className="relative">
       {/* spinning vinyl behind the artwork */}
       <div
-        className={`pointer-events-none absolute -right-6 -top-8 h-40 w-40 rounded-full opacity-70 ${
+        className={`pointer-events-none absolute -right-3 -top-6 h-28 w-28 rounded-full opacity-70 sm:-right-6 sm:-top-8 sm:h-40 sm:w-40 ${
           playing ? 'spin-slow' : ''
         }`}
         style={{
@@ -248,7 +248,7 @@ export default function HeroPlayer({
               onClick={() => step(-1)}
               disabled={activeIndex === 0}
               aria-label="Previous preview"
-              className="grid h-9 w-9 shrink-0 place-items-center rounded-full border border-white/10 bg-white/5 text-white/70 transition hover:text-white disabled:opacity-30"
+              className="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-white/10 bg-white/5 text-white/70 transition hover:text-white disabled:opacity-30"
             >
               <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
                 <path d="M6 5h2v14H6zM20 5.2v13.6a1 1 0 0 1-1.53.85L8.27 12.9a1 1 0 0 1 0-1.7l10.2-6.8A1 1 0 0 1 20 5.2Z" />
@@ -276,7 +276,7 @@ export default function HeroPlayer({
               onClick={() => step(1)}
               disabled={activeIndex >= list.length - 1}
               aria-label="Next preview"
-              className="grid h-9 w-9 shrink-0 place-items-center rounded-full border border-white/10 bg-white/5 text-white/70 transition hover:text-white disabled:opacity-30"
+              className="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-white/10 bg-white/5 text-white/70 transition hover:text-white disabled:opacity-30"
             >
               <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
                 <path d="M16 5h2v14h-2zM4 5.2v13.6a1 1 0 0 0 1.53.85l10.2-6.8a1 1 0 0 0 0-1.7L5.53 4.35A1 1 0 0 0 4 5.2Z" />
@@ -344,7 +344,7 @@ export default function HeroPlayer({
                     <button
                       onClick={() => toggleTrack(t)}
                       aria-current={isActive ? 'true' : undefined}
-                      className="group flex w-full items-center gap-3 rounded-xl px-2 py-2 text-left transition hover:bg-white/5"
+                      className="group flex min-h-[44px] w-full items-center gap-3 rounded-xl px-2 py-2 text-left transition hover:bg-white/5"
                       style={isActive ? { background: 'rgba(255,45,58,.14)' } : undefined}
                     >
                       <span

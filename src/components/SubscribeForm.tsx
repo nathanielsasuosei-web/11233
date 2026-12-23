@@ -42,10 +42,12 @@ export default function SubscribeForm() {
       <input
         required
         type="email"
+        inputMode="email"
+        autoComplete="email"
         value={email}
         onChange={(e) => setEmail(e.target.value)}
         placeholder="your@email.com"
-        className="input !py-2.5 text-[13px]"
+        className="input min-w-0 !py-2.5 text-base sm:text-[13px]"
       />
       <button type="submit" disabled={busy} className="btn-red shrink-0 !px-5 !py-2.5 text-xs">
         {busy ? '…' : 'Notify me'}

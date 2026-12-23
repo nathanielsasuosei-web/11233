@@ -17,7 +17,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
 
   return (
     <div className="container-x py-10 sm:py-14">
-      <div className="flex gap-10">
+      <div className="flex flex-col gap-6 md:flex-row md:gap-8 lg:flex-col lg:gap-8">
         <AdminNav
           name={admin!.name}
           badges={{ messages: unread?.c || 0, orders: pending?.c || 0, bookings: holds?.c || 0 }}

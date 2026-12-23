@@ -148,7 +148,7 @@ export default function VideosManager({
       )}
 
       {open && (
-        <div className="fixed inset-0 z-[150] overflow-y-auto bg-black/80 p-3 backdrop-blur-sm sm:p-6">
+        <div className="touch-scroll fixed inset-0 z-[150] overflow-y-auto bg-black/80 p-3 backdrop-blur-sm sm:p-6">
           <form
             onSubmit={save}
             className="mx-auto my-6 w-full max-w-xl animate-fade-up overflow-hidden rounded-3xl border border-white/10 bg-ink-850"
@@ -158,7 +158,7 @@ export default function VideosManager({
               <button
                 type="button"
                 onClick={() => setOpen(false)}
-                className="grid h-9 w-9 place-items-center rounded-full border border-white/10 text-white/60"
+                className="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-white/10 text-white/60"
                 aria-label="Close"
               >
                 ✕

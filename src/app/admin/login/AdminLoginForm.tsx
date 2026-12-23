@@ -62,6 +62,7 @@ export default function AdminLoginForm() {
           <input
             required
             type="email"
+            inputMode="email"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             className="input"

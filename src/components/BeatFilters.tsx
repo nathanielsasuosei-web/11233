@@ -55,10 +55,13 @@ export default function BeatFilters({
             <path d="m20 20-3.5-3.5" />
           </svg>
           <input
+            type="search"
+            inputMode="search"
+            enterKeyHint="search"
             value={q}
             onChange={(e) => setQ(e.target.value)}
             placeholder="Search by title, genre, mood or key…"
-            className="input !pl-11 !pr-24"
+            className="input !pl-11 !pr-24 [&::-webkit-search-cancel-button]:hidden"
           />
           <button
             type="submit"
@@ -73,7 +76,7 @@ export default function BeatFilters({
             <button
               key={s.id}
               onClick={() => update({ sort: s.id })}
-              className={`whitespace-nowrap rounded-full border px-4 py-3 text-xs font-semibold transition ${
+              className={`inline-flex min-h-[44px] items-center whitespace-nowrap rounded-full border px-4 py-3 text-xs font-semibold transition ${
                 (active.sort || 'new') === s.id
                   ? 'border-brand-500/50 bg-brand-500/15 text-brand-200'
                   : 'border-white/10 bg-white/[.03] text-white/50 hover:text-white'
@@ -85,7 +88,7 @@ export default function BeatFilters({
         </div>
       </div>
 
-      <div className="no-scrollbar -mx-5 flex gap-2 overflow-x-auto px-5 pb-1">
+      <div className="no-scrollbar -mx-5 flex gap-2 overflow-x-auto px-5 pb-1 sm:-mx-7 sm:px-7">
         {['All', ...genres.map((g) => g.genre)].map((g) => {
           const count = g === 'All' ? genres.reduce((s, x) => s + x.count, 0) : genres.find((x) => x.genre === g)?.count;
           const isActive = (active.genre || 'All') === g;
@@ -93,7 +96,7 @@ export default function BeatFilters({
             <button
               key={g}
               onClick={() => update({ genre: g })}
-              className={`group flex shrink-0 items-center gap-2 rounded-full border px-4 py-2 text-xs font-bold uppercase tracking-[.1em] transition ${
+              className={`group flex min-h-[44px] shrink-0 items-center gap-2 rounded-full border px-4 py-2 text-xs font-bold uppercase tracking-[.1em] transition ${
                 isActive
                   ? 'border-brand-500 bg-brand-500 text-white'
                   : 'border-white/10 bg-white/[.03] text-white/50 hover:border-white/25 hover:text-white'

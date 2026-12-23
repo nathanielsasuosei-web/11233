@@ -35,20 +35,20 @@ export default function Hero({
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(120%_90%_at_50%_0%,transparent_35%,rgba(8,8,10,.85)_100%)]" />
 
       {/* ---------- content ---------- */}
-      <div className="container-x relative flex min-h-[100svh] flex-col justify-center pb-28 pt-28 sm:pb-32">
-        <div className="grid items-center gap-14 lg:grid-cols-[1.1fr_.9fr]">
+      <div className="container-x relative flex min-h-[100svh] flex-col justify-center pb-24 pt-28 sm:pb-32">
+        <div className="grid items-center gap-10 sm:gap-14 lg:grid-cols-[1.1fr_.9fr]">
           <div>
             <div
-              className="animate-fade-up mb-8 flex flex-wrap items-center gap-3"
+              className="animate-fade-up mb-8 flex flex-col gap-3 min-[420px]:flex-row min-[420px]:flex-wrap min-[420px]:items-center"
               style={{ animationDelay: '60ms' }}
             >
-              <Link href="/beats" className="btn-red !px-8 !py-4 text-sm">
+              <Link href="/beats" className="btn-red w-full !px-8 !py-4 text-sm min-[420px]:w-auto">
                 Browse {stats.beats} beats
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
                   <path d="M5 12h14M13 6l6 6-6 6" />
                 </svg>
               </Link>
-              <button onClick={() => setVideo(true)} className="btn-ghost !px-7 !py-4 text-sm">
+              <button onClick={() => setVideo(true)} className="btn-ghost w-full !px-7 !py-4 text-sm min-[420px]:w-auto">
                 <span className="grid h-6 w-6 place-items-center rounded-full bg-white/10">
                   <svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" className="ml-0.5">
                     <path d="M8 5.2v13.6a1 1 0 0 0 1.53.85l10.2-6.8a1 1 0 0 0 0-1.7L9.53 4.35A1 1 0 0 0 8 5.2Z" />
@@ -70,7 +70,7 @@ export default function Hero({
             </div>
 
             <dl
-              className="animate-fade-up mt-12 grid max-w-lg grid-cols-3 gap-6 border-t border-white/[.08] pt-7"
+              className="animate-fade-up mt-12 grid max-w-lg grid-cols-3 gap-4 border-t border-white/[.08] pt-7 sm:gap-6"
               style={{ animationDelay: '1120ms' }}
             >
               {[

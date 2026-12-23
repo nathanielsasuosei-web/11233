@@ -25,7 +25,7 @@ export default function AdminArtistsPage() {
         sub={`${users.length} registered artist${users.length === 1 ? '' : 's'}, ${subs?.c || 0} newsletter subscriber${subs?.c === 1 ? '' : 's'}.`}
       />
 
-      <div className="card overflow-x-auto">
+      <div className="card touch-scroll overflow-x-auto">
         <table className="w-full min-w-[760px]">
           <thead className="border-b border-white/[.07]">
             <tr>

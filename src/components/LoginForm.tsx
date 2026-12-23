@@ -60,6 +60,7 @@ export default function LoginForm() {
           <input
             required
             type="email"
+            inputMode="email"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             className="input"

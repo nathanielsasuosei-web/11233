@@ -30,18 +30,21 @@ export default function VideoModal({
 
   return (
     <div
-      className="fixed inset-0 z-[200] flex items-center justify-center bg-black/85 p-4 backdrop-blur-md"
+      className="touch-scroll fixed inset-0 z-[200] flex items-center justify-center overflow-y-auto bg-black/85 p-4 backdrop-blur-md"
       onClick={onClose}
     >
       <div
-        className="w-full max-w-4xl animate-fade-up overflow-hidden rounded-3xl border border-white/10 bg-ink-900 shadow-2xl"
+        role="dialog"
+        aria-modal="true"
+        aria-label={title || 'Video'}
+        className="my-auto w-full max-w-4xl animate-fade-up overflow-hidden rounded-3xl border border-white/10 bg-ink-900 shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-center justify-between border-b border-white/[.07] px-5 py-3.5">
+        <div className="flex items-center justify-between gap-3 border-b border-white/[.07] px-5 py-3.5">
           <span className="truncate text-sm font-semibold text-white">{title || 'Video'}</span>
           <button
             onClick={onClose}
-            className="grid h-8 w-8 place-items-center rounded-full border border-white/10 text-white/60 transition hover:text-white"
+            className="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-white/10 text-white/60 transition hover:text-white"
             aria-label="Close video"
           >
             ✕

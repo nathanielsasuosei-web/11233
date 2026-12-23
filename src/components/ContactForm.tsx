@@ -117,6 +117,7 @@ export default function ContactForm({
             onChange={(e) => setForm({ ...form, name: e.target.value })}
             className="input"
             placeholder="Ama Serwaa"
+            autoComplete="name"
           />
         </div>
         <div>
@@ -128,6 +129,8 @@ export default function ContactForm({
             onChange={(e) => setForm({ ...form, email: e.target.value })}
             className="input"
             placeholder="you@example.com"
+            inputMode="email"
+            autoComplete="email"
           />
         </div>
         <div className="sm:col-span-2">
@@ -138,6 +141,7 @@ export default function ContactForm({
             className="input"
             placeholder="055 000 0000"
             inputMode="tel"
+            autoComplete="tel"
           />
         </div>
       </div>

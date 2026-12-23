@@ -19,7 +19,7 @@ export default function AuthShell({
 }) {
   const { settings } = useSettings();
   return (
-    <div className="relative flex min-h-[calc(100svh-68px)] items-center overflow-hidden">
+    <div className="relative flex min-h-[calc(100svh-68px)] flex-col justify-center overflow-hidden">
       <div className="grid-bg absolute inset-0 opacity-40" />
       <div className="absolute -left-32 top-0 h-[420px] w-[420px] rounded-full bg-brand-700/20 blur-[120px]" />
       <div className="absolute -right-24 bottom-0 h-[360px] w-[360px] rounded-full bg-brand-800/20 blur-[110px]" />
@@ -61,7 +61,7 @@ export default function AuthShell({
         <div className="auth-from-right mx-auto w-full max-w-md">{children}</div>
       </div>
 
-      <div className="absolute bottom-4 left-0 right-0 text-center text-[11px] text-white/20">
+      <div className="relative mt-auto pb-[max(1.25rem,env(safe-area-inset-bottom))] pt-10 text-center text-[11px] text-white/20 lg:absolute lg:inset-x-0 lg:bottom-4 lg:mt-0 lg:pb-0 lg:pt-0">
         {settings.studio_name} · secure area
       </div>
 

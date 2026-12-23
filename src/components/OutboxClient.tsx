@@ -82,7 +82,7 @@ export default function OutboxClient({
       </div>
 
       {tab === 'whatsapp' ? (
-        <div className="card overflow-x-auto">
+        <div className="card touch-scroll overflow-x-auto">
           <table className="w-full min-w-[720px]">
             <thead className="border-b border-white/[.07]">
               <tr>
@@ -160,7 +160,7 @@ export default function OutboxClient({
         </div>
       )}
 
-      <div className="card overflow-x-auto">
+      <div className="card touch-scroll overflow-x-auto">
         <table className="w-full min-w-[720px]">
           <thead className="border-b border-white/[.07]">
             <tr>
@@ -213,8 +213,8 @@ export default function OutboxClient({
       )}
 
       {open && (
-        <div className="fixed inset-0 z-[150] flex items-center justify-center bg-black/80 p-4 backdrop-blur-sm">
-          <div className="w-full max-w-2xl animate-fade-up overflow-hidden rounded-3xl border border-white/10 bg-ink-850">
+        <div className="touch-scroll fixed inset-0 z-[150] flex items-center justify-center overflow-y-auto bg-black/80 p-4 backdrop-blur-sm">
+          <div className="my-auto w-full max-w-2xl animate-fade-up overflow-hidden rounded-3xl border border-white/10 bg-ink-850">
             <div className="flex items-center justify-between border-b border-white/[.07] px-6 py-4">
               <div className="min-w-0">
                 <div className="truncate text-[13px] font-bold text-white">{open.subject}</div>
@@ -222,17 +222,17 @@ export default function OutboxClient({
               </div>
               <button
                 onClick={() => setOpen(null)}
-                className="grid h-9 w-9 place-items-center rounded-full border border-white/10 text-white/60"
+                className="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-white/10 text-white/60"
                 aria-label="Close"
               >
                 ✕
               </button>
             </div>
-            <div className="max-h-[60vh] overflow-y-auto bg-white p-4">
+            <div className="touch-scroll max-h-[60dvh] overflow-y-auto bg-white p-4">
               <iframe
                 title="Email preview"
                 srcDoc={open.body}
-                className="h-[52vh] w-full rounded-xl border-0 bg-white"
+                className="h-[52dvh] min-h-[220px] w-full rounded-xl border-0 bg-white"
               />
             </div>
           </div>
