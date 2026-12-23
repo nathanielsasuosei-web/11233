@@ -27,8 +27,38 @@ input[type='time']:hover::-webkit-calendar-picker-indicator {
   -webkit-tap-highlight-color: transparent;
 }
 
+img,
+video,
+audio,
+iframe {
+  max-width: 100%;
+}
+
+/* Kill the 300ms tap delay / double-tap zoom lag on mobile browsers. */
+button,
+a,
+input,
+select,
+textarea,
+label,
+[role='button'] {
+  touch-action: manipulation;
+}
+
+:focus-visible {
+  outline: 2px solid #ff2d3a;
+  outline-offset: 2px;
+}
+
 html {
   scroll-behavior: smooth;
+  /* Stop iOS/Android from reflowing text oddly on rotation, and keep any
+     decorative overflow from creating a horizontal scrollbar. `clip` (where
+     supported) avoids breaking position:sticky the way `hidden` on html can. */
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 body {
@@ -36,6 +66,20 @@ body {
   color: #f4f4f6;
   font-family: var(--font-sans);
   overflow-x: hidden;
+  overflow-x: clip;
+  /* Full-bleed under the notch / gesture bar in installed (PWA) mode. */
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  padding-left: env(safe-area-inset-left, 0px);
+  padding-right: env(safe-area-inset-right, 0px);
+}
+
+/* Thinner scrollbars on touch devices (phones/tablets overlay theirs anyway). */
+@media (pointer: coarse) {
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
 }
 
 ::selection {
@@ -75,7 +119,9 @@ body {
   }
 
   .btn {
-    @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold
+    /* min-h keeps every button a comfortable 44px touch target (Apple HIG /
+       WCAG) without forcing oversized padding everywhere. */
+    @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold
       transition-all duration-300 active:scale-[.97] disabled:cursor-not-allowed disabled:opacity-50;
   }
 
@@ -103,9 +149,21 @@ body {
   }
 
   .input {
-    @apply w-full rounded-xl border border-white/10 bg-ink-850 px-4 py-3 text-sm text-white
+    /* text-base (16px) below sm is deliberate: iOS Safari and Android Chrome
+       auto-zoom any focused field smaller than 16px, which makes forms jump
+       around on phones. From sm up we drop back to text-sm for density. */
+    @apply min-h-[44px] w-full rounded-xl border border-white/10 bg-ink-850 px-4 py-3 text-base text-white
       outline-none transition placeholder:text-white/25
-      focus:border-brand-500/60 focus:ring-2 focus:ring-brand-500/20;
+      focus:border-brand-500/60 focus:ring-2 focus:ring-brand-500/20 sm:text-sm;
+  }
+
+  /* Native selects styled with appearance-none need their own chevron, or
+     they look like plain text fields on mobile. */
+  select.input {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23ff6467' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 1rem center;
+    padding-right: 2.75rem;
   }
 
   .label {
@@ -156,25 +214,61 @@ body {
     -ms-overflow-style: none;
     scrollbar-width: none;
   }
+  /* Safe-area helpers for notched phones / gesture bars (installed PWA and
+     landscape). Use on elements that have no other padding on that edge. */
+  .pt-safe {
+    padding-top: env(safe-area-inset-top, 0px);
+  }
+  .pb-safe {
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  .pl-safe {
+    padding-left: env(safe-area-inset-left, 0px);
+  }
+  .pr-safe {
+    padding-right: env(safe-area-inset-right, 0px);
+  }
+  /* Momentum scrolling + no scroll-chaining into the page behind drawers. */
+  .touch-scroll {
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+  }
 }
 
-/* Range slider for beat previews */
+/* Range slider for beat previews.
+   The input itself is a tall (24px) invisible hit-area; the visible 4px track
+   is drawn with the runnable-track pseudo-element so thumbs can be sized for
+   touch without the input collapsing to a 4px tap target. */
 input[type='range'].red-range {
   -webkit-appearance: none;
   appearance: none;
+  height: 24px;
+  background: transparent;
+  outline: none;
+  cursor: pointer;
+}
+input[type='range'].red-range::-webkit-slider-runnable-track {
   height: 4px;
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.15);
-  outline: none;
 }
 input[type='range'].red-range::-webkit-slider-thumb {
   -webkit-appearance: none;
+  appearance: none;
   height: 14px;
   width: 14px;
+  /* (track 4px - thumb 14px) / 2 */
+  margin-top: -5px;
   border-radius: 50%;
   background: #ff2d3a;
   box-shadow: 0 0 0 4px rgba(255, 45, 58, 0.2);
   cursor: pointer;
+}
+input[type='range'].red-range::-moz-range-track {
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.15);
 }
 input[type='range'].red-range::-moz-range-thumb {
   height: 14px;
@@ -182,7 +276,23 @@ input[type='range'].red-range::-moz-range-thumb {
   border: none;
   border-radius: 50%;
   background: #ff2d3a;
+  box-shadow: 0 0 0 4px rgba(255, 45, 58, 0.2);
   cursor: pointer;
+}
+/* Bigger thumb + taller hit-area on touchscreens (phones/tablets). */
+@media (pointer: coarse) {
+  input[type='range'].red-range {
+    height: 32px;
+  }
+  input[type='range'].red-range::-webkit-slider-thumb {
+    height: 22px;
+    width: 22px;
+    margin-top: -9px;
+  }
+  input[type='range'].red-range::-moz-range-thumb {
+    height: 22px;
+    width: 22px;
+  }
 }
 
 @keyframes eq {
@@ -216,6 +326,30 @@ input[type='range'].red-range::-moz-range-thumb {
 .reveal.in {
   opacity: 1;
   transform: none;
+}
+
+/* Reduced-motion users (and anyone whose JS observer never fires) must
+   still see content immediately instead of a blank, offset layout. */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .eq-bar,
+  .spin-slow {
+    animation: none;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
 }
 
 /* ---------- Auth (login / signup) motion ----------

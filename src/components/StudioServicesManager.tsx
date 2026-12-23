@@ -105,7 +105,7 @@ export default function StudioServicesManager({ services }: { services: StudioSe
         </button>
       </div>
 
-      <div className="card overflow-x-auto">
+      <div className="card touch-scroll overflow-x-auto">
         <table className="w-full min-w-[820px]">
           <thead className="border-b border-white/[.07]">
             <tr>
@@ -180,7 +180,7 @@ export default function StudioServicesManager({ services }: { services: StudioSe
       </div>
 
       {editing && (
-        <div className="fixed inset-0 z-[150] overflow-y-auto bg-black/80 p-3 backdrop-blur-sm sm:p-6">
+        <div className="touch-scroll fixed inset-0 z-[150] overflow-y-auto bg-black/80 p-3 backdrop-blur-sm sm:p-6">
           <form
             onSubmit={save}
             className="mx-auto my-4 w-full max-w-xl animate-fade-up overflow-hidden rounded-3xl border border-white/10 bg-ink-850"
@@ -192,7 +192,7 @@ export default function StudioServicesManager({ services }: { services: StudioSe
               <button
                 type="button"
                 onClick={() => setEditing(null)}
-                className="grid h-9 w-9 place-items-center rounded-full border border-white/10 text-white/60"
+                className="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-white/10 text-white/60"
                 aria-label="Close"
               >
                 ✕

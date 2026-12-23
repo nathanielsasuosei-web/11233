@@ -196,7 +196,7 @@ export default function BeatCard({
             {beat.genre}
           </span>
         </div>
-        <div className="absolute right-3 top-3">
+        <div className={`absolute right-3 top-3 ${layout === 'list' ? 'hidden min-[480px]:block' : ''}`}>
           <span className="chip border-white/10 bg-black/60 text-white">
             {beat.bpm} BPM
           </span>
@@ -242,7 +242,7 @@ export default function BeatCard({
             step={0.1}
             value={time}
             onChange={seek}
-            className="red-range w-full cursor-pointer opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+            className="red-range w-full cursor-pointer opacity-100 transition-opacity duration-300 focus-visible:opacity-100 [@media(hover:hover)]:opacity-0 [@media(hover:hover)]:group-hover:opacity-100"
             style={{ opacity: playing ? 1 : undefined }}
             aria-label="Seek preview"
           />
@@ -272,7 +272,7 @@ export default function BeatCard({
           <span>{beat.mood || beat.genre}</span>
         </p>
 
-        <div className="mt-4 flex items-center justify-between gap-2">
+        <div className="mt-4 flex flex-wrap items-center justify-between gap-2">
           <div>
             <div className="text-[10px] uppercase tracking-[.16em] text-white/35">From</div>
             <div className="display text-xl text-white">{money(isFinite(from) ? from : 0)}</div>
@@ -285,7 +285,7 @@ export default function BeatCard({
             {menu && (
               <>
                 <div className="fixed inset-0 z-30" onClick={() => setMenu(false)} />
-                <div className="absolute bottom-[calc(100%+10px)] right-0 z-40 w-[268px] animate-fade-up overflow-hidden rounded-2xl border border-white/10 bg-ink-800 p-1.5 shadow-2xl">
+                <div className="absolute bottom-[calc(100%+10px)] right-0 z-40 w-[268px] max-w-[calc(100vw-2rem)] animate-fade-up overflow-hidden rounded-2xl border border-white/10 bg-ink-800 p-1.5 shadow-2xl">
                   <div className="px-2.5 py-2 text-[10px] font-bold uppercase tracking-[.16em] text-white/40">
                     Choose a licence
                   </div>

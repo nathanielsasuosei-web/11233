@@ -61,24 +61,24 @@ export default function RegisterForm() {
       <form onSubmit={submit} className="auth-fields mt-7 space-y-4">
         <div>
           <label className="label">Full name</label>
-          <input required value={form.name} onChange={set('name')} className="input" placeholder="Ama Serwaa" />
+          <input required value={form.name} onChange={set('name')} className="input" placeholder="Ama Serwaa" autoComplete="name" />
         </div>
         <div>
           <label className="label">Artist / stage name (optional)</label>
-          <input value={form.artist_name} onChange={set('artist_name')} className="input" placeholder="Ama" />
+          <input value={form.artist_name} onChange={set('artist_name')} className="input" placeholder="Ama" autoComplete="nickname" />
         </div>
         <div>
           <label className="label">Email</label>
-          <input required type="email" value={form.email} onChange={set('email')} className="input" placeholder="you@example.com" />
+          <input required type="email" inputMode="email" value={form.email} onChange={set('email')} className="input" placeholder="you@example.com" autoComplete="email" />
         </div>
         <div className="grid gap-4 sm:grid-cols-2">
           <div>
             <label className="label">Phone (optional)</label>
-            <input value={form.phone} onChange={set('phone')} className="input" placeholder="055 000 0000" />
+            <input value={form.phone} onChange={set('phone')} className="input" placeholder="055 000 0000" type="tel" inputMode="tel" autoComplete="tel" />
           </div>
           <div>
             <label className="label">Country</label>
-            <input value={form.country} onChange={set('country')} className="input" placeholder="Ghana" />
+            <input value={form.country} onChange={set('country')} className="input" placeholder="Ghana" autoComplete="country-name" />
           </div>
         </div>
         <div>
@@ -91,6 +91,7 @@ export default function RegisterForm() {
             onChange={set('password')}
             className="input"
             placeholder="At least 6 characters"
+            autoComplete="new-password"
           />
         </div>
 

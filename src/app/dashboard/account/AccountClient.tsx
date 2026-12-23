@@ -51,11 +51,11 @@ export default function AccountClient({
       <div className="grid gap-4 sm:grid-cols-2">
         <div>
           <label className="label">Full name</label>
-          <input required value={form.name} onChange={set('name')} className="input" />
+          <input required value={form.name} onChange={set('name')} className="input" autoComplete="name" />
         </div>
         <div>
           <label className="label">Artist / stage name</label>
-          <input value={form.artist_name} onChange={set('artist_name')} className="input" />
+          <input value={form.artist_name} onChange={set('artist_name')} className="input" autoComplete="nickname" />
         </div>
       </div>
 
@@ -64,6 +64,8 @@ export default function AccountClient({
         <input
           required
           type="email"
+          inputMode="email"
+          autoComplete="email"
           value={form.email}
           onChange={set('email')}
           className="input"
@@ -73,11 +75,11 @@ export default function AccountClient({
       <div className="grid gap-4 sm:grid-cols-2">
         <div>
           <label className="label">Phone</label>
-          <input value={form.phone} onChange={set('phone')} className="input" />
+          <input value={form.phone} onChange={set('phone')} className="input" type="tel" inputMode="tel" autoComplete="tel" />
         </div>
         <div>
           <label className="label">Country</label>
-          <input value={form.country} onChange={set('country')} className="input" />
+          <input value={form.country} onChange={set('country')} className="input" autoComplete="country-name" />
         </div>
       </div>
 
@@ -90,6 +92,7 @@ export default function AccountClient({
           onChange={(e) => setPassword(e.target.value)}
           className="input"
           placeholder="••••••••"
+          autoComplete="new-password"
         />
       </div>
 

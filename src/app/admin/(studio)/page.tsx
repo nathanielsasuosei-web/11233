@@ -148,7 +148,7 @@ export default function AdminHome() {
               View all →
             </Link>
           </div>
-          <div className="card overflow-x-auto">
+          <div className="card touch-scroll overflow-x-auto">
             {recent.length === 0 ? (
               <p className="px-5 py-10 text-center text-sm text-white/40">No orders yet.</p>
             ) : (

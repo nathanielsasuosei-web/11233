@@ -158,7 +158,7 @@ export default function HomePage() {
             }
           />
 
-          <div className="grid gap-4 md:grid-cols-3">
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {services.map((service, index) => (
               <Reveal key={service.title} delay={index * 90}>
                 <article className="group relative h-full overflow-hidden rounded-2xl border border-white/[.08] bg-black/[.35] p-6 transition-all duration-500 hover:-translate-y-1 hover:border-brand-500/30 hover:bg-ink-850/80">

@@ -19,8 +19,8 @@ export default function Footer({
   return (
     <footer className="relative mt-24 overflow-hidden border-t border-white/[.07] bg-ink-900">
       <div className="pointer-events-none absolute -bottom-40 left-1/2 h-80 w-[900px] -translate-x-1/2 rounded-full bg-brand-600/10 blur-[100px]" />
-      <div className="container-x relative py-16">
-        <div className="grid gap-10 md:grid-cols-[1.4fr_1fr_1fr_1.2fr]">
+      <div className="container-x relative pb-[max(4rem,env(safe-area-inset-bottom))] pt-16">
+        <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1.2fr]">
           <div>
             <div className="display text-2xl tracking-tight">{studio}</div>
             <p className="mt-3 max-w-xs text-sm leading-relaxed text-white/45">
@@ -95,7 +95,7 @@ export default function Footer({
           </div>
         </div>
 
-        <div className="mt-14 flex flex-col items-center justify-between gap-4 border-t border-white/[.06] pt-7 text-[11px] uppercase tracking-[.16em] text-white/25 sm:flex-row">
+        <div className="mt-14 flex flex-col items-center justify-between gap-4 border-t border-white/[.06] pt-7 text-center text-[11px] uppercase tracking-[.16em] text-white/25 sm:flex-row sm:text-left">
           <span>© {new Date().getFullYear()} {studio}. All rights reserved.</span>
           <span>Instant delivery · Mobile Money &amp; Bank transfer</span>
         </div>

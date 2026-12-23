@@ -234,7 +234,7 @@ export default function BeatPreviewList({ beats }: { beats: BeatLite[] }) {
                   onClick={() => toggle(beat)}
                   disabled={!src}
                   aria-label={isPlaying ? `Pause ${beat.title}` : `Play ${beat.title} preview`}
-                  className={`grid h-9 w-9 shrink-0 place-items-center rounded-full transition ${
+                  className={`grid h-11 w-11 shrink-0 place-items-center rounded-full transition ${
                     isPlaying
                       ? 'bg-brand-500 text-white shadow-[0_0_24px_-6px_rgba(255,45,58,.9)]'
                       : 'border border-white/10 bg-white/5 text-white/80 hover:border-brand-500/60 hover:bg-brand-500/15 hover:text-white disabled:cursor-not-allowed disabled:opacity-30 disabled:hover:border-white/10 disabled:hover:bg-white/5'
@@ -254,7 +254,7 @@ export default function BeatPreviewList({ beats }: { beats: BeatLite[] }) {
 
                 <Link
                   href={`/beats/${beat.slug}`}
-                  className="relative h-11 w-11 shrink-0 overflow-hidden rounded-xl bg-ink-900"
+                  className="relative hidden h-11 w-11 shrink-0 overflow-hidden rounded-xl bg-ink-900 min-[400px]:block"
                   aria-label={`${beat.title} details`}
                 >
                   <CoverArt beat={beat} className="h-full w-full object-cover" />
@@ -297,11 +297,21 @@ export default function BeatPreviewList({ beats }: { beats: BeatLite[] }) {
               </div>
 
               {isActive && src ? (
-                <div className="h-[3px] w-full cursor-pointer bg-white/[.06]" onClick={seek}>
-                  <div
-                    className="h-full bg-gradient-to-r from-brand-400 to-brand-600 transition-[width] duration-150"
-                    style={{ width: `${Math.min(100, pct)}%` }}
-                  />
+                <div
+                  className="flex h-7 cursor-pointer items-center px-3 sm:px-4"
+                  onClick={seek}
+                  role="slider"
+                  aria-label={`Seek ${beat.title} preview`}
+                  aria-valuemin={0}
+                  aria-valuemax={Math.round(duration)}
+                  aria-valuenow={Math.round(time)}
+                >
+                  <div className="h-[3px] w-full rounded-full bg-white/[.06]">
+                    <div
+                      className="h-full rounded-full bg-gradient-to-r from-brand-400 to-brand-600 transition-[width] duration-150"
+                      style={{ width: `${Math.min(100, pct)}%` }}
+                    />
+                  </div>
                 </div>
               ) : !src ? (
                 <div className="px-3 pb-2.5 pl-[3.4rem] sm:px-4 sm:pl-[3.75rem]">

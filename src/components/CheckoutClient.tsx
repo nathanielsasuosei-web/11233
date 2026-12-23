@@ -180,7 +180,9 @@ export default function CheckoutClient({
                   onChange={(e) => setPhone(e.target.value)}
                   placeholder="055 000 0000"
                   className="input"
+                  type="tel"
                   inputMode="tel"
+                  autoComplete="tel"
                 />
               </div>
             </div>
@@ -242,8 +244,8 @@ export default function CheckoutClient({
                   <span className="text-[13px] font-bold text-white">{money(it.price)}</span>
                   <button
                     onClick={() => cart.remove(it.beatId, it.license)}
-                    className="text-white/25 transition hover:text-brand-400"
-                    aria-label="Remove"
+                    className="grid h-11 w-11 shrink-0 place-items-center rounded-lg text-white/25 transition hover:text-brand-400"
+                    aria-label={`Remove ${it.title}`}
                   >
                     ✕
                   </button>

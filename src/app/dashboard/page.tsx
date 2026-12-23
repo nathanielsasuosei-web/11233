@@ -119,7 +119,7 @@ export default async function DashboardHome() {
           <h2 className="display mb-4 text-xl text-white">
             RECENT <span className="text-brand-500">ORDERS</span>
           </h2>
-          <div className="card overflow-x-auto">
+          <div className="card touch-scroll overflow-x-auto">
             <table className="w-full min-w-[560px]">
               <thead className="border-b border-white/[.07]">
                 <tr>

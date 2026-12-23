@@ -145,7 +145,7 @@ export default function BeatsManager({ beats }: { beats: AdminBeat[] }) {
         </button>
       </div>
 
-      <div className="card overflow-x-auto">
+      <div className="card touch-scroll overflow-x-auto">
         <table className="w-full min-w-[900px]">
           <thead className="border-b border-white/[.07]">
             <tr>
@@ -292,7 +292,7 @@ function BeatEditor({
   );
 
   return (
-    <div className="fixed inset-0 z-[150] overflow-y-auto bg-black/80 p-3 backdrop-blur-sm sm:p-6">
+    <div className="touch-scroll fixed inset-0 z-[150] overflow-y-auto bg-black/80 p-3 backdrop-blur-sm sm:p-6">
       <form
         onSubmit={onSave}
         className="mx-auto my-4 w-full max-w-3xl animate-fade-up overflow-hidden rounded-3xl border border-white/10 bg-ink-850"
@@ -309,14 +309,14 @@ function BeatEditor({
           <button
             type="button"
             onClick={onClose}
-            className="grid h-9 w-9 place-items-center rounded-full border border-white/10 text-white/60"
+            className="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-white/10 text-white/60"
             aria-label="Close"
           >
             ✕
           </button>
         </div>
 
-        <div className="max-h-[calc(100svh-260px)] space-y-6 overflow-y-auto px-6 py-6">
+        <div className="touch-scroll max-h-[calc(100dvh-230px)] space-y-6 overflow-y-auto px-6 py-6 sm:max-h-[calc(100svh-260px)]">
           <div className="grid gap-4 sm:grid-cols-2">
             <div className="sm:col-span-2">
               <label className="label">Title</label>

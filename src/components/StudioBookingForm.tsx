@@ -261,7 +261,7 @@ export default function StudioBookingForm({
                   <button
                     key={h}
                     onClick={() => setHours(h)}
-                    className={`min-w-[54px] rounded-xl border px-3 py-2.5 text-[12px] font-bold transition ${
+                    className={`min-h-[44px] min-w-[54px] rounded-xl border px-3 py-2.5 text-[12px] font-bold transition ${
                       hours === h
                         ? 'border-brand-500 bg-brand-500 text-white'
                         : 'border-white/10 bg-white/[.03] text-white/55 hover:text-white'
@@ -298,7 +298,7 @@ export default function StudioBookingForm({
                   key={s.time}
                   disabled={!s.free}
                   onClick={() => setStart(s.time)}
-                  className={`rounded-xl border px-2 py-2.5 text-[12px] font-bold transition ${
+                  className={`min-h-[44px] rounded-xl border px-2 py-2.5 text-[12px] font-bold transition ${
                     start === s.time
                       ? 'border-brand-500 bg-brand-500 text-white'
                       : s.free
@@ -334,7 +334,7 @@ export default function StudioBookingForm({
           <div className="grid gap-3 sm:grid-cols-2">
             <div>
               <label className="label">Full name</label>
-              <input value={form.name} onChange={set('name')} className="input" placeholder="Ama Serwaa" />
+              <input value={form.name} onChange={set('name')} className="input" placeholder="Ama Serwaa" autoComplete="name" />
             </div>
             <div>
               <label className="label">Email</label>
@@ -344,6 +344,8 @@ export default function StudioBookingForm({
                 className="input"
                 placeholder="you@email.com"
                 type="email"
+                inputMode="email"
+                autoComplete="email"
               />
             </div>
             <div className="sm:col-span-2">
@@ -354,6 +356,7 @@ export default function StudioBookingForm({
                 className="input"
                 placeholder="055 000 0000"
                 inputMode="tel"
+                autoComplete="tel"
               />
             </div>
           </div>
@@ -368,7 +371,7 @@ export default function StudioBookingForm({
                 <button
                   key={m.id}
                   onClick={() => setMethod(m.id)}
-                  className={`flex items-center gap-3 rounded-xl border px-3.5 py-2.5 text-left text-[12px] font-bold transition ${
+                  className={`flex min-h-[44px] items-center gap-3 rounded-xl border px-3.5 py-2.5 text-left text-[12px] font-bold transition ${
                     method === m.id
                       ? 'border-brand-500/60 bg-brand-500/[.08] text-white'
                       : 'border-white/[.08] bg-white/[.02] text-white/55 hover:text-white'
@@ -388,6 +391,7 @@ export default function StudioBookingForm({
                   className="input"
                   placeholder="055 000 0000"
                   inputMode="tel"
+                  autoComplete="tel"
                 />
                 <p className="mt-2 text-[11px] text-white/35">
                   You will get a prompt on this number. Approve it with your PIN.
