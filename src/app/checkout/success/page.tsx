@@ -11,7 +11,7 @@ import { orderWhatsAppUrl, producerWhatsAppRaw } from '@/lib/whatsapp';
 
 export const dynamic = 'force-dynamic';
 
-export const metadata = { title: 'Order confirmed — Project 1' };
+export const metadata = { title: 'Order confirmed — KEE PRINCE BEATZ' };
 
 export default async function SuccessPage({
   searchParams,

@@ -247,6 +247,17 @@ function migrate(d: DatabaseSync) {
       /* column already exists */
     }
   }
+
+  // Update installations that still have the previous public defaults, while
+  // preserving any custom brand name, support address, producer or bank details.
+  d.prepare(
+    `UPDATE settings SET value = ?
+     WHERE key = 'studio_name' AND value IN ('PROJECT 1', 'Project 1')`,
+  ).run('KEE PRINCE BEATZ');
+  d.prepare(
+    `UPDATE settings SET value = ?
+     WHERE key = 'support_email' AND value = 'hello@beatvault.gh'`,
+  ).run('konjorprince24@gmail.com');
 }
 
 /* ------------------------------------------------------------------ */
@@ -478,7 +489,7 @@ function seedIfEmpty(d: DatabaseSync) {
       'artist@example.com',
       '0551234567',
       `🎙️ Studio Booking: Mixing (${day} 14:00) — BK-DEMO-0001`,
-      `🎙️ *STUDIO BOOKING ORDER — PROJECT 1*\n*Status:* Deposit Paid ✅\n*Reference:* BK-DEMO-0001\n*Service:* Mixing (3 hrs)\n*Date & Time:* ${day} · 14:00–17:00\n*Artist:* Ama Serwaa\n*Phone:* 0551234567\n*Email:* artist@example.com\n*Total:* GH₵450.00\n*Deposit (50%):* GH₵225.00\n*Balance at Studio:* GH₵225.00\n*Notes:* Six tracks to balance — vocals are already tuned.`,
+      `🎙️ *STUDIO BOOKING ORDER — KEE PRINCE BEATZ*\n*Status:* Deposit Paid ✅\n*Reference:* BK-DEMO-0001\n*Service:* Mixing (3 hrs)\n*Date & Time:* ${day} · 14:00–17:00\n*Artist:* Ama Serwaa\n*Phone:* 0551234567\n*Email:* artist@example.com\n*Total:* GH₵450.00\n*Deposit (50%):* GH₵225.00\n*Balance at Studio:* GH₵225.00\n*Notes:* Six tracks to balance — vocals are already tuned.`,
       'booking',
       'BK-DEMO-0001',
       demoUserId || null,
@@ -491,7 +502,7 @@ function seedIfEmpty(d: DatabaseSync) {
       'artist@example.com',
       '0551234567',
       '🧾 Beat Order: Midnight In Accra (GH₵120.00) — BV-DEMO-0001',
-      `🎧 *BEAT ORDER — PROJECT 1*\n*Status:* Paid ✅\n*Reference:* BV-DEMO-0001\n*Customer:* Ama Serwaa\n*Phone:* 0551234567\n*Email:* artist@example.com\n*Items:*\n• Midnight In Accra — Premium Lease (WAV) (GH₵120.00)\n*Total:* GH₵120.00\n*Payment Method:* Mobile Money`,
+      `🎧 *BEAT ORDER — KEE PRINCE BEATZ*\n*Status:* Paid ✅\n*Reference:* BV-DEMO-0001\n*Customer:* Ama Serwaa\n*Phone:* 0551234567\n*Email:* artist@example.com\n*Items:*\n• Midnight In Accra — Premium Lease (WAV) (GH₵120.00)\n*Total:* GH₵120.00\n*Payment Method:* Mobile Money`,
       'order',
       'BV-DEMO-0001',
       demoUserId || null,
@@ -549,15 +560,15 @@ export function exec(sql: string) {
 /* ------------------------------------------------------------------ */
 
 export const DEFAULT_SETTINGS: Record<string, string> = {
-  studio_name: 'PROJECT 1',
+  studio_name: 'KEE PRINCE BEATZ',
   producer_name: 'Nathaniel Sasuosei',
   tagline: 'Premium beats for serious artists',
   hero_headline: 'SOUND THAT',
   hero_headline_accent: 'MOVES CROWDS',
   hero_sub:
     'Buy exclusive Afrobeat, Drill, Amapiano and Trap instrumentals. Pay with Mobile Money or bank transfer and get your files in your inbox instantly.',
-  email_from: 'Project 1 <onboarding@resend.dev>',
-  support_email: 'hello@beatvault.gh',
+  email_from: 'KEE PRINCE BEATZ <onboarding@resend.dev>',
+  support_email: 'konjorprince24@gmail.com',
   currency: 'GHS',
   currency_symbol: 'GH₵',
   momo_number: '055 000 0000',

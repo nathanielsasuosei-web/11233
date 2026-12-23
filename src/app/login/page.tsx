@@ -5,7 +5,7 @@ import { redirect } from 'next/navigation';
 import { requireArtist } from '@/lib/auth';
 
 export const dynamic = 'force-dynamic';
-export const metadata = { title: 'Log in — Project 1' };
+export const metadata = { title: 'Log in — KEE PRINCE BEATZ' };
 
 export default async function LoginPage() {
   if (await requireArtist()) redirect('/dashboard');

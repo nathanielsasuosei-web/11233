@@ -15,9 +15,9 @@ type Props = { params: { slug: string } };
 
 export function generateMetadata({ params }: Props): Metadata {
   const beat = getBeatBySlug(params.slug);
-  if (!beat) return { title: 'Beat not found — Project 1' };
+  if (!beat) return { title: 'Beat not found — KEE PRINCE BEATZ' };
   return {
-    title: `${beat.title} — ${beat.genre} beat | Project 1`,
+    title: `${beat.title} — ${beat.genre} beat | KEE PRINCE BEATZ`,
     description: beat.description.slice(0, 155),
   };
 }

@@ -4,7 +4,7 @@ import { listVideos } from '@/lib/queries';
 
 export const dynamic = 'force-dynamic';
 export const metadata = {
-  title: 'Videos — Project 1',
+  title: 'Videos — KEE PRINCE BEATZ',
   description: 'Studio sessions, beat breakdowns and live sets.',
 };
 

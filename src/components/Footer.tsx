@@ -7,7 +7,7 @@ export default function Footer({
 }: {
   settings: Record<string, string>;
 }) {
-  const studio = settings.studio_name || 'PROJECT 1';
+  const studio = settings.studio_name || 'KEE PRINCE BEATZ';
   const waNumber = settings.whatsapp_number || settings.studio_phone || settings.momo_number || '';
   const waHref = waNumber
     ? buildWhatsAppUrl(
