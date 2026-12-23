@@ -31,6 +31,11 @@ export function db(): DatabaseSync {
   _db.exec('PRAGMA foreign_keys = ON;');
   migrate(_db);
   try {
+    purgeDemoCatalogue(_db);
+  } catch (err) {
+    console.error('[db] demo purge skipped:', err);
+  }
+  try {
     seedIfEmpty(_db);
   } catch (err) {
     console.error('[db] seeding skipped:', err);
@@ -264,22 +269,40 @@ function migrate(d: DatabaseSync) {
 /* First-run seeding                                                   */
 /* ------------------------------------------------------------------ */
 
-const DEMO_BEATS = [
-  { file: 'midnight-in-accra', title: 'Midnight In Accra', genre: 'Afrobeats', mood: 'Smooth', bpm: 112, key: 'F Minor', basic: 5000, premium: 12000, exclusive: 40000, buyout: 120000, tags: 'afrobeats,log drum,romantic,accra', featured: 1 },
-  { file: 'concrete-roses', title: 'Concrete Roses', genre: 'Drill', mood: 'Dark', bpm: 142, key: 'A Minor', basic: 4500, premium: 11000, exclusive: 38000, buyout: 110000, tags: 'drill,uk,gritty,piano', featured: 1 },
-  { file: 'sunlight-driver', title: 'Sunlight Driver', genre: 'Amapiano', mood: 'Warm', bpm: 113, key: 'Bb Major', basic: 6000, premium: 14000, exclusive: 45000, buyout: 135000, tags: 'amapiano,logdrum,south africa,summer', featured: 1 },
-  { file: 'neon-testament', title: 'Neon Testament', genre: 'Trap', mood: 'Moody', bpm: 140, key: 'Eb Minor', basic: 4000, premium: 10000, exclusive: 35000, buyout: 100000, tags: 'trap,808,melodic,night', featured: 0 },
-  { file: 'war-drum', title: 'War Drum', genre: 'Afro Drill', mood: 'Aggressive', bpm: 146, key: 'C Minor', basic: 5500, premium: 13000, exclusive: 42000, buyout: 125000, tags: 'afro drill,hard,energy,street', featured: 0 },
-  { file: 'slow-burn', title: 'Slow Burn', genre: 'R&B', mood: 'Soulful', bpm: 92, key: 'G Minor', basic: 5000, premium: 12000, exclusive: 40000, buyout: 115000, tags: 'rnb,slow,soul,guitar', featured: 0 },
-  { file: 'glass-highway', title: 'Glass Highway', genre: 'Highlife', mood: 'Bright', bpm: 118, key: 'C Major', basic: 4500, premium: 11000, exclusive: 36000, buyout: 105000, tags: 'highlife,ghana,guitar,dance', featured: 0 },
-  { file: 'nocturne-77', title: 'Nocturne 77', genre: 'Amapiano', mood: 'Hypnotic', bpm: 112, key: 'D Minor', basic: 6500, premium: 15000, exclusive: 50000, buyout: 150000, tags: 'amapiano,deep,hypnotic,late night', featured: 0 },
+/* Demo catalogue purge. Earlier versions seeded demo beats/videos on first
+   run; those rows are deleted from existing databases on startup (fresh
+   installs no longer seed any demo beats or videos). */
+const DEMO_BEAT_SLUGS = [
+  'midnight-in-accra',
+  'concrete-roses',
+  'sunlight-driver',
+  'neon-testament',
+  'war-drum',
+  'slow-burn',
+  'glass-highway',
+  'nocturne-77',
 ];
 
-const DEMO_VIDEOS = [
-  { title: 'Studio Session — Log Drum Breakdown', description: 'Demo placeholder: replace this with your own studio video (YouTube link or uploaded file).', url: 'https://www.youtube.com/watch?v=YE7VzlLtp-4', beat: 'midnight-in-accra' },
-  { title: 'Beat Break — "Concrete Roses" from scratch', description: 'Demo placeholder: replace this with your own studio video (YouTube link or uploaded file).', url: 'https://www.youtube.com/watch?v=eRsGyueVLvQ', beat: 'concrete-roses' },
-  { title: 'Live at the Warehouse — Sunlight Driver', description: 'Demo placeholder: replace this with your own studio video (YouTube link or uploaded file).', url: 'https://www.youtube.com/watch?v=R6MlUcmOul8', beat: 'sunlight-driver' },
+const DEMO_VIDEO_URLS = [
+  'https://www.youtube.com/watch?v=YE7VzlLtp-4',
+  'https://www.youtube.com/watch?v=eRsGyueVLvQ',
+  'https://www.youtube.com/watch?v=R6MlUcmOul8',
 ];
+
+function purgeDemoCatalogue(d: DatabaseSync) {
+  const slugs = DEMO_BEAT_SLUGS.map((x) => `'${x}'`).join(',');
+  const urls = DEMO_VIDEO_URLS.map((x) => `'${x}'`).join(',');
+  d.exec(
+    `DELETE FROM videos
+       WHERE beat_id IN (SELECT id FROM beats WHERE slug IN (${slugs}))
+          OR video_url IN (${urls})
+          OR description LIKE 'Demo placeholder:%'`,
+  );
+  d.exec(`DELETE FROM order_items WHERE beat_id IN (SELECT id FROM beats WHERE slug IN (${slugs}))`);
+  d.exec(`DELETE FROM orders WHERE reference LIKE 'BV-DEMO-%'`);
+  d.exec(`DELETE FROM messages WHERE reference LIKE 'BV-DEMO-%'`);
+  d.exec(`DELETE FROM beats WHERE slug IN (${slugs})`);
+}
 
 function seedIfEmpty(d: DatabaseSync) {
   const adminCount = d.prepare('SELECT COUNT(*) c FROM admins').get() as { c: number };
@@ -305,39 +328,6 @@ function seedIfEmpty(d: DatabaseSync) {
   } else {
     const u = d.prepare('SELECT id FROM users ORDER BY id LIMIT 1').get() as { id: number };
     demoUserId = Number(u?.id || 0);
-  }
-
-  const beatCount = d.prepare('SELECT COUNT(*) c FROM beats').get() as { c: number };
-  if (Number(beatCount?.c || 0) === 0) {
-    const ins = d.prepare(
-      `INSERT INTO beats (slug,title,description,genre,mood,bpm,musical_key,tags,cover_url,preview_url,audio_url,
-        price_basic,price_premium,price_exclusive,price_buyout,status,featured,plays,sales)
-       VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?, 'published', ?, ?, ?)`,
-    );
-    const plays = [1284, 962, 2103, 745, 1533, 889, 604, 1761];
-    const sales = [14, 9, 22, 5, 11, 7, 4, 18];
-    DEMO_BEATS.forEach((b, i) => {
-      ins.run(
-        b.file,
-        b.title,
-        `${b.mood} ${b.genre} instrumental at ${b.bpm} BPM in ${b.key}. Delivered instantly as MP3, WAV and stems depending on the licence you pick.`,
-        b.genre,
-        b.mood,
-        b.bpm,
-        b.key,
-        b.tags,
-        `/uploads/covers/${b.file}.svg`,
-        `/uploads/beats/${b.file}.wav`,
-        `/uploads/beats/${b.file}.wav`,
-        b.basic,
-        b.premium,
-        b.exclusive,
-        b.buyout,
-        b.featured,
-        plays[i],
-        sales[i],
-      );
-    });
   }
 
   const serviceCount = d.prepare('SELECT COUNT(*) c FROM studio_services').get() as { c: number };
@@ -387,71 +377,6 @@ function seedIfEmpty(d: DatabaseSync) {
         new Date().toISOString(),
       );
     }
-  }
-
-  const videoCount = d.prepare('SELECT COUNT(*) c FROM videos').get() as { c: number };
-  if (Number(videoCount?.c || 0) === 0) {
-    const ins = d.prepare(
-      'INSERT INTO videos (title, description, source_type, video_url, beat_id) VALUES (?,?,?,?,?)',
-    );
-    for (const v of DEMO_VIDEOS) {
-      const b = d.prepare('SELECT id FROM beats WHERE slug = ?').get(v.beat) as
-        | { id: number }
-        | undefined;
-      ins.run(v.title, v.description, 'youtube', v.url, b ? Number(b.id) : null);
-    }
-  }
-
-  const orderCount = d.prepare('SELECT COUNT(*) c FROM orders').get() as { c: number };
-  if (Number(orderCount?.c || 0) === 0 && demoUserId) {
-    const mkOrder = (
-      ref: string,
-      status: string,
-      method: string,
-      beatSlug: string,
-      license: string,
-      price: number,
-      daysAgo: number,
-    ) => {
-      const b = d.prepare('SELECT id, title FROM beats WHERE slug = ?').get(beatSlug) as
-        | { id: number; title: string }
-        | undefined;
-      if (!b) return;
-      const res = d
-        .prepare(
-          `INSERT INTO orders (reference,user_id,subtotal,total,currency,status,method,channel,paid_at,created_at)
-           VALUES (?,?,?,?,?,?,?,?,?, datetime('now','-'||?||' days'))`,
-        )
-        .run(
-          ref,
-          demoUserId,
-          price,
-          price,
-          'GHS',
-          status,
-          method,
-          method === 'Mobile Money' ? 'mobile_money' : 'bank',
-          status === 'paid' ? new Date(Date.now() - daysAgo * 86400000).toISOString() : null,
-          daysAgo,
-        );
-      d.prepare(
-        `INSERT INTO order_items (order_id,beat_id,beat_title,license,price,download_token,download_count,emailed_at)
-         VALUES (?,?,?,?,?,?,?,?)`,
-      ).run(
-        Number(res.lastInsertRowid),
-        Number(b.id),
-        b.title,
-        license,
-        price,
-        crypto.randomBytes(18).toString('hex'),
-        status === 'paid' ? 2 : 0,
-        status === 'paid' ? new Date(Date.now() - daysAgo * 86400000).toISOString() : null,
-      );
-    };
-
-    mkOrder('BV-DEMO-0001', 'paid', 'Mobile Money', 'midnight-in-accra', 'Premium Lease (WAV)', 12000, 12);
-    mkOrder('BV-DEMO-0002', 'paid', 'Bank Transfer', 'sunlight-driver', 'Basic Lease (MP3)', 6000, 4);
-    mkOrder('BV-DEMO-0003', 'pending', 'Mobile Money', 'concrete-roses', 'Exclusive Rights', 38000, 1);
   }
 
   const msgCount = d.prepare('SELECT COUNT(*) c FROM messages').get() as { c: number };

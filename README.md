@@ -51,7 +51,6 @@ Built with Next.js 14 (App Router), Tailwind CSS, SQLite and Paystack.
 
 ```bash
 npm install
-npm run demo:media   # generates playable demo beats + cover art
 npm run dev          # http://localhost:3000
 ```
 
@@ -115,9 +114,9 @@ detects this automatically (`src/lib/env.ts`):
   `ENOENT: mkdir '/var/task/data'`.
 - **Runtime uploads** go to `/tmp/beatvault/public/uploads` and are served by
   the `/uploads/[...path]` route handler (see `src/app/uploads/[...path]/route.ts`).
-- **Demo beats and cover art are generated at build time** (`prebuild` →
-  `scripts/make-demo-media.mjs`), so a fresh deploy ships with playable previews
-  in `public/uploads`.
+- **The catalogue starts empty.** No demo beats or videos are seeded; publish
+  beats and videos from the producer panel (`/admin`) so their files land in
+  `public/uploads`.
 
 ⚠️ `/tmp` is **ephemeral and per-instance**: data survives between warm requests
 but not across cold starts or instances. That's fine for trying the demo; for a
@@ -280,7 +279,6 @@ src/
   lib/
     db.ts                    schema, migrations, seeding, query helpers
     auth.ts  paystack.ts  mailer.ts  storage.ts  complete.ts  fulfill.ts
-scripts/make-demo-media.mjs  synthesises the demo beats & cover art
 ```
 
 ### Security notes
@@ -303,13 +301,12 @@ npm run dev        # dev server on 0.0.0.0:3000
 npm run build      # production build
 npm run start      # serve the production build
 npm run typecheck  # TypeScript, no emit
-npm run demo:media # regenerate demo beats + covers
 ```
 
 ## 🐛 Troubleshooting
 
 **Beats show "no preview"** — the audio file was never uploaded, or you cloned fresh and
-`public/uploads` is empty. Run `npm run demo:media` or upload a file in the admin editor.
+`public/uploads` is empty. Upload a file in the admin editor.
 
 **Emails not arriving** — check `Admin → Email outbox`. If the status is `stored`, SMTP is
 not configured yet.
