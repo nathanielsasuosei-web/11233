@@ -53,22 +53,6 @@ export default async function ContactPage({
 
   return (
     <div className="container-x py-14 sm:py-20">
-      <Reveal>
-        <div className="mb-10">
-          <div className="mb-3 flex items-center gap-2.5 text-[11px] font-bold uppercase tracking-[.22em] text-brand-400">
-            <span className="h-[2px] w-7 bg-brand-500" />
-            Let&apos;s work
-          </div>
-          <h1 className="display text-[clamp(2.2rem,6vw,4.4rem)] text-white">
-            GET IN <span className="bg-gradient-to-r from-brand-400 to-brand-700 bg-clip-text text-transparent">TOUCH</span>
-          </h1>
-          <p className="mt-3 max-w-xl text-sm text-white/45">
-            Custom production, mixing, mastering, or a question about an order — send a message and
-            you&apos;ll get a reply by email.
-          </p>
-        </div>
-      </Reveal>
-
       <div className="grid gap-7 lg:grid-cols-[.85fr_1.15fr]">
         <Reveal>
           <div className="space-y-4">
