@@ -52,7 +52,7 @@ export function CoverArt({ beat, className = '' }: { beat: BeatLite; className?:
       >
         <div className="grid-bg absolute inset-0 opacity-40" />
         <div className="relative px-3 text-center">
-          <div className="display text-[clamp(1.4rem,4vw,2.6rem)] leading-[.85] text-white/90">
+          <div className="display break-words text-[clamp(1.05rem,5vw,2.6rem)] leading-[.9] text-white/90">
             {beat.title.slice(0, 12).toUpperCase()}
           </div>
           <div className="mt-1 text-[10px] font-bold uppercase tracking-[.3em] text-brand-400">
@@ -86,6 +86,7 @@ export default function BeatCard({
   const [time, setTime] = useState(0);
   const [duration, setDuration] = useState(0);
   const [menu, setMenu] = useState(false);
+  const [menuAlign, setMenuAlign] = useState<'left' | 'right'>('right');
   const cart = useCart();
   const money = useMoney();
   const toast = useToast();
@@ -173,7 +174,7 @@ export default function BeatCard({
 
   return (
     <div
-      className={`group relative rounded-2xl border border-white/[.07] bg-ink-850 transition-all duration-500 hover:-translate-y-1 hover:border-brand-500/40 hover:shadow-[0_24px_60px_-30px_rgba(255,45,58,.55)] ${
+      className={`group relative h-full rounded-2xl border border-white/[.07] bg-ink-850 transition-all duration-500 hover:-translate-y-1 hover:border-brand-500/40 hover:shadow-[0_24px_60px_-30px_rgba(255,45,58,.55)] ${
         layout === 'list' ? 'flex items-center overflow-visible' : 'overflow-hidden'
       }`}
     >
@@ -181,7 +182,7 @@ export default function BeatCard({
 
       <div
         className={`relative aspect-square overflow-hidden bg-ink-900 ${
-          layout === 'list' ? 'w-28 shrink-0 rounded-l-[15px] sm:w-36 lg:w-40' : ''
+          layout === 'list' ? 'w-20 shrink-0 rounded-l-[15px] min-[400px]:w-24 sm:w-32 lg:w-40' : ''
         }`}
       >
         <CoverArt
@@ -196,7 +197,7 @@ export default function BeatCard({
             {beat.genre}
           </span>
         </div>
-        <div className={`absolute right-3 top-3 ${layout === 'list' ? 'hidden min-[480px]:block' : ''}`}>
+        <div className="absolute right-3 top-3 hidden min-[480px]:block">
           <span className="chip border-white/10 bg-black/60 text-white">
             {beat.bpm} BPM
           </span>
@@ -207,7 +208,7 @@ export default function BeatCard({
           onClick={toggle}
           aria-label={playing ? 'Pause preview' : 'Play preview'}
           className={`absolute left-1/2 top-1/2 grid -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full text-white transition-all duration-300 ${
-            layout === 'list' ? 'h-12 w-12' : 'h-16 w-16'
+            layout === 'list' ? 'h-11 w-11 sm:h-12 sm:w-12' : 'h-12 w-12 min-[420px]:h-14 min-[420px]:w-14 sm:h-16 sm:w-16'
           } ${
             playing
               ? 'scale-100 bg-brand-500 shadow-[0_0_50px_-6px_rgba(255,45,58,.9)]'
@@ -257,35 +258,44 @@ export default function BeatCard({
       <div
         className={`min-w-0 ${
           layout === 'list'
-            ? 'flex flex-1 flex-col justify-between self-stretch p-3 sm:p-4'
-            : 'p-4'
+            ? 'flex flex-1 flex-col justify-between self-stretch p-2.5 min-[400px]:p-3 sm:p-4'
+            : 'p-3 min-[420px]:p-4'
         }`}
       >
         <Link href={`/beats/${beat.slug}`} className="block">
-          <h3 className="truncate text-[15px] font-bold text-white transition group-hover:text-brand-300">
+          <h3 className="truncate text-[13px] font-bold text-white transition group-hover:text-brand-300 min-[420px]:text-[15px]">
             {beat.title}
           </h3>
         </Link>
         <p className="mt-1 flex items-center gap-2 text-[11px] uppercase tracking-[.14em] text-white/35">
           <span>{beat.musical_key || '—'}</span>
           <span className="h-1 w-1 rounded-full bg-white/25" />
-          <span>{beat.mood || beat.genre}</span>
+          <span className="min-w-0 truncate">{beat.mood || beat.genre}</span>
         </p>
 
         <div className="mt-4 flex flex-wrap items-center justify-between gap-2">
           <div>
             <div className="text-[10px] uppercase tracking-[.16em] text-white/35">From</div>
-            <div className="display text-xl text-white">{money(isFinite(from) ? from : 0)}</div>
+            <div className="display text-[17px] text-white min-[420px]:text-xl">{money(isFinite(from) ? from : 0)}</div>
           </div>
 
           <div className="relative">
-            <button onClick={() => setMenu((v) => !v)} className="btn-red !px-5 !py-2.5 text-xs">
+            <button
+              onClick={(e) => {
+                // Open the licence menu toward the screen centre so it never
+                // slides off-edge from cards in the left column (2-up phones).
+                const r = e.currentTarget.getBoundingClientRect();
+                setMenuAlign(r.left + r.width / 2 > window.innerWidth / 2 ? 'right' : 'left');
+                setMenu((v) => !v);
+              }}
+              className="btn-red !px-4 !py-2.5 text-xs min-[420px]:!px-5"
+            >
               Buy
             </button>
             {menu && (
               <>
                 <div className="fixed inset-0 z-30" onClick={() => setMenu(false)} />
-                <div className="absolute bottom-[calc(100%+10px)] right-0 z-40 w-[268px] max-w-[calc(100vw-2rem)] animate-fade-up overflow-hidden rounded-2xl border border-white/10 bg-ink-800 p-1.5 shadow-2xl">
+                <div className={`absolute bottom-[calc(100%+10px)] ${menuAlign === 'right' ? 'right-0' : 'left-0'} z-40 w-[268px] max-w-[calc(100vw-2rem)] animate-fade-up overflow-hidden rounded-2xl border border-white/10 bg-ink-800 p-1.5 shadow-2xl`}>
                   <div className="px-2.5 py-2 text-[10px] font-bold uppercase tracking-[.16em] text-white/40">
                     Choose a licence
                   </div>

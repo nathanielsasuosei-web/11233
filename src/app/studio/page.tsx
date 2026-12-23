@@ -105,7 +105,7 @@ export default async function StudioPage({
               const summary = servicePriceSummary(s);
               return (
                 <Reveal key={s.id} delay={i * 80}>
-                  <article className="card h-full p-5">
+                  <article className="card h-full p-4 sm:p-5">
                     <div className="flex items-start justify-between">
                       <span className="grid h-11 w-11 place-items-center rounded-xl border border-brand-500/20 bg-brand-950/40 text-brand-300">
                         <svg

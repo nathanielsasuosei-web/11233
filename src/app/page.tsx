@@ -90,7 +90,7 @@ export default function HomePage() {
       />
 
       {/* ---------------- every beat ---------------- */}
-      <section className="container-x py-20 sm:py-28">
+      <section className="container-x py-14 sm:py-28">
         <SectionHeading
           eyebrow="The full catalogue"
           title="Every"
@@ -114,7 +114,7 @@ export default function HomePage() {
 
       {/* ---------------- videos ---------------- */}
       {videos.length > 0 && (
-        <section className="relative overflow-hidden border-y border-white/[.06] bg-ink-850/50 py-20 sm:py-28">
+        <section className="relative overflow-hidden border-y border-white/[.06] bg-ink-850/50 py-14 sm:py-28">
           <div className="container-x relative">
             <SectionHeading
               eyebrow="Studio feed"
@@ -127,7 +127,7 @@ export default function HomePage() {
                 </Link>
               }
             />
-            <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+            <div className="grid gap-3 min-[480px]:grid-cols-2 sm:gap-5 lg:grid-cols-3">
               {videos.map((v, i) => (
                 <Reveal key={v.id} delay={i * 90}>
                   <VideoCard video={v} />
@@ -145,7 +145,7 @@ export default function HomePage() {
       >
         <div className="pointer-events-none absolute -right-28 -top-32 h-[420px] w-[420px] rounded-full bg-brand-700/10 blur-[120px]" />
         <div className="pointer-events-none absolute -bottom-40 -left-24 h-[360px] w-[360px] rounded-full bg-brand-950/30 blur-[110px]" />
-        <div className="container-x relative py-20 sm:py-28">
+        <div className="container-x relative py-14 sm:py-28">
           <SectionHeading
             eyebrow="Studio services"
             title="From first take to"
@@ -161,10 +161,10 @@ export default function HomePage() {
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {services.map((service, index) => (
               <Reveal key={service.title} delay={index * 90}>
-                <article className="group relative h-full overflow-hidden rounded-2xl border border-white/[.08] bg-black/[.35] p-6 transition-all duration-500 hover:-translate-y-1 hover:border-brand-500/30 hover:bg-ink-850/80">
+                <article className="group relative h-full overflow-hidden rounded-2xl border border-white/[.08] bg-black/[.35] p-5 transition-all sm:p-6 duration-500 hover:-translate-y-1 hover:border-brand-500/30 hover:bg-ink-850/80">
                   <div className="pointer-events-none absolute -right-8 -top-8 h-28 w-28 rounded-full bg-brand-600/10 blur-3xl transition-colors duration-500 group-hover:bg-brand-500/20" />
                   <div className="relative flex items-center justify-between">
-                    <span className="grid h-12 w-12 place-items-center rounded-xl border border-brand-500/20 bg-brand-950/40 text-brand-300 transition-colors group-hover:border-brand-500/40 group-hover:bg-brand-950/70">
+                    <span className="grid h-10 w-10 place-items-center rounded-xl border border-brand-500/20 bg-brand-950/40 sm:h-12 sm:w-12 text-brand-300 transition-colors group-hover:border-brand-500/40 group-hover:bg-brand-950/70">
                       <StudioServiceIcon name={service.icon as 'recording' | 'mixing' | 'mastering'} />
                     </span>
                     <span className="display text-3xl text-white/15 transition-colors group-hover:text-brand-500/35">
@@ -174,8 +174,8 @@ export default function HomePage() {
                   <div className="relative mt-7 text-[10px] font-bold uppercase tracking-[.18em] text-brand-300">
                     {service.rate}
                   </div>
-                  <h3 className="display relative mt-2 text-2xl text-white">{service.title}</h3>
-                  <p className="relative mt-3 min-h-[72px] text-sm leading-6 text-white/50">
+                  <h3 className="display relative mt-2 text-xl text-white sm:text-2xl">{service.title}</h3>
+                  <p className="relative mt-3 text-sm leading-6 text-white/50 sm:min-h-[72px]">
                     {service.description}
                   </p>
                   <div className="relative mt-6 flex flex-wrap gap-2 border-t border-white/[.07] pt-5">

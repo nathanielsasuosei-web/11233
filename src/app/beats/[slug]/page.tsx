@@ -55,7 +55,7 @@ export default function BeatDetailPage({ params }: Props) {
         {/* -------- left -------- */}
         <Reveal>
           <div className="lg:sticky lg:top-24">
-            <div className="relative overflow-hidden rounded-3xl border border-white/[.08] bg-ink-850">
+            <div className="relative mx-auto w-full max-w-[420px] overflow-hidden rounded-3xl border border-white/[.08] bg-ink-850 lg:max-w-none">
               <div className="relative aspect-square">
                 {beat.cover_url ? (
                   // eslint-disable-next-line @next/next/no-img-element
@@ -169,7 +169,7 @@ export default function BeatDetailPage({ params }: Props) {
           <h2 className="display mb-7 text-2xl text-white">
             YOU MIGHT ALSO <span className="text-brand-500">LIKE</span>
           </h2>
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="grid grid-cols-2 gap-3 min-[480px]:gap-4 sm:gap-5 lg:grid-cols-4">
             {more.map((b) => (
               <BeatCard key={b.id} beat={b} />
             ))}

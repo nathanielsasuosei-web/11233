@@ -45,7 +45,7 @@ export default function LicensingPage() {
         {(Object.values(LICENSES)).map((l, i) => (
           <Reveal key={l.id} delay={i * 80}>
             <div
-              className={`card flex h-full flex-col p-6 ${
+              className={`card flex h-full flex-col p-5 sm:p-6 ${
                 l.id === 'exclusive' ? 'border-brand-500/40 shadow-[0_0_50px_-24px_rgba(255,45,58,.9)]' : ''
               }`}
             >

@@ -22,7 +22,7 @@ export default function VideosPage() {
           </p>
         </div>
       ) : (
-        <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+        <div className="grid gap-3 min-[480px]:grid-cols-2 sm:gap-5 lg:grid-cols-3">
           {videos.map((v, i) => (
             <Reveal key={v.id} delay={Math.min(i * 70, 400)}>
               <VideoCard video={v} />
