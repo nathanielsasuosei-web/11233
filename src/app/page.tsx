@@ -85,7 +85,6 @@ export default function HomePage() {
         settings={settings}
         beat={heroBeat}
         tracks={previews}
-        showreelUrl={videos[0]?.video_url || ''}
         stats={stats}
       />
 
