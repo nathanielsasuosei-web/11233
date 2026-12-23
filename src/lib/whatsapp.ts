@@ -86,7 +86,7 @@ export function formatBookingWhatsAppText(
   },
   opts: { manageUrl?: string; event?: 'created' | 'hold' | 'deposit_paid' } = {},
 ) {
-  const studio = getSetting('studio_name') || 'PROJECT 1';
+  const studio = getSetting('studio_name') || 'KEE PRINCE BEATZ';
   const symbol = getSetting('currency_symbol') || 'GH₵';
   const paid =
     booking.status === 'deposit_paid' ||
@@ -142,7 +142,7 @@ export function formatOrderWhatsAppText(
   items: { title?: string; beat_title?: string; license: string; price: number }[],
   opts: { orderUrl?: string; event?: 'created' | 'paid' } = {},
 ) {
-  const studio = getSetting('studio_name') || 'PROJECT 1';
+  const studio = getSetting('studio_name') || 'KEE PRINCE BEATZ';
   const symbol = getSetting('currency_symbol') || 'GH₵';
   const paid = order.status === 'paid' || opts.event === 'paid';
   const statusLine = paid ? 'Payment Confirmed ✅' : 'New Order Placed ⏳';
@@ -495,7 +495,7 @@ export async function notifyProducerEnquiry(input: {
   subject: string;
   body: string;
 }) {
-  const studio = getSetting('studio_name') || 'PROJECT 1';
+  const studio = getSetting('studio_name') || 'KEE PRINCE BEATZ';
   const lines = [
     `✉️ *WEBSITE MESSAGE — ${studio}*`,
     `*From:* ${input.name}`,

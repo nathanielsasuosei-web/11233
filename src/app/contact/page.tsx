@@ -6,7 +6,7 @@ import { requireArtist } from '@/lib/auth';
 import { buildWhatsAppUrl } from '@/lib/utils';
 
 export const dynamic = 'force-dynamic';
-export const metadata = { title: 'Contact — Project 1' };
+export const metadata = { title: 'Contact — KEE PRINCE BEATZ' };
 
 const SERVICE_SUBJECTS: Record<string, string> = {
   recording: 'Recording session',
@@ -28,7 +28,7 @@ export default async function ContactPage({
   const waNumber = s.whatsapp_number || s.studio_phone || s.momo_number || '055 000 0000';
   const waHref = buildWhatsAppUrl(
     waNumber,
-    `Hi ${s.producer_name || 'Producer'}, I want to book a session / order beats on ${s.studio_name || 'Project 1'}.`,
+    `Hi ${s.producer_name || 'Producer'}, I want to book a session / order beats on ${s.studio_name || 'KEE PRINCE BEATZ'}.`,
     s.whatsapp_country_code || '233',
   );
 

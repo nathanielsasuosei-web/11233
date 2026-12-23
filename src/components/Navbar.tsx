@@ -12,7 +12,6 @@ const LINKS = [
   { href: '/studio', label: 'Studio' },
   { href: '/videos', label: 'Videos' },
   { href: '/licensing', label: 'Licensing' },
-  { href: '/about', label: 'About' },
   { href: '/contact', label: 'Contact' },
 ];
 
@@ -72,7 +71,7 @@ export default function Navbar({
                 </span>
               </span>
               <span className="display text-[17px] tracking-tight">
-                {settings.studio_name || 'PROJECT 1'}
+                {settings.studio_name || 'KEE PRINCE BEATZ'}
               </span>
             </Link>
 

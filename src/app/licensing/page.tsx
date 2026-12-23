@@ -5,7 +5,7 @@ import { getSetting } from '@/lib/db';
 
 export const dynamic = 'force-dynamic';
 export const metadata = {
-  title: 'Licensing explained — Project 1',
+  title: 'Licensing explained — KEE PRINCE BEATZ',
   description: 'What each beat licence allows: leases, exclusive rights and buyouts.',
 };
 

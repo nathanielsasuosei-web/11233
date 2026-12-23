@@ -4,7 +4,7 @@ import { getSetting } from '@/lib/db';
 import { formatMoney } from '@/lib/utils';
 
 export const dynamic = 'force-dynamic';
-export const metadata = { title: 'Payment not completed — Project 1' };
+export const metadata = { title: 'Payment not completed — KEE PRINCE BEATZ' };
 
 export default function FailedPage({
   searchParams,

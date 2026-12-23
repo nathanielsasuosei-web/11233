@@ -6,10 +6,10 @@ import { useToast } from '@/components/Toast';
 import type { StorageInfo } from '@/lib/storage';
 
 const FIELDS: { section: string; key: string; label: string; placeholder?: string; help?: string; type?: string }[] = [
-  { section: 'Studio', key: 'studio_name', label: 'Studio / brand name', placeholder: 'PROJECT 1' },
+  { section: 'Studio', key: 'studio_name', label: 'Studio / brand name', placeholder: 'KEE PRINCE BEATZ' },
   { section: 'Studio', key: 'producer_name', label: 'Producer name', placeholder: 'Nathaniel Sasuosei' },
   { section: 'Studio', key: 'tagline', label: 'Tagline', placeholder: 'Premium beats for serious artists' },
-  { section: 'Studio', key: 'support_email', label: 'Public support email', placeholder: 'hello@beatvault.gh' },
+  { section: 'Studio', key: 'support_email', label: 'Public support email', placeholder: 'konjorprince24@gmail.com' },
 
   { section: 'Homepage', key: 'hero_headline', label: 'Hero headline (line 1)', placeholder: 'SOUND THAT' },
   { section: 'Homepage', key: 'hero_headline_accent', label: 'Hero headline (line 2)', placeholder: 'MOVES CROWDS' },
@@ -25,7 +25,7 @@ const FIELDS: { section: string; key: string; label: string; placeholder?: strin
   { section: 'payments', key: 'bank_account_name', label: 'Account name', placeholder: 'Nathaniel Sasuosei' },
   { section: 'payments', key: 'bank_account_number', label: 'Account number', placeholder: '0000000000' },
 
-  { section: 'email', key: 'email_from', label: 'From address', placeholder: 'Project 1 <orders@beatvault.gh>' },
+  { section: 'email', key: 'email_from', label: 'From address', placeholder: 'KEE PRINCE BEATZ <orders@beatvault.gh>' },
 
   { section: 'studio', key: 'studio_bookable', label: 'Online booking', placeholder: '1', help: '1 = artists can book and pay a deposit. 0 = booking form is closed.' },
   { section: 'studio', key: 'studio_deposit_percent', label: 'Deposit to lock a slot (%)', placeholder: '50', help: 'Artists pay this share now and the balance at the studio. 50 = half.' },

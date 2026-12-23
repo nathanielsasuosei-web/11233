@@ -11,7 +11,7 @@ import { getBookingByRef } from '@/lib/studio';
 import { bookingWhatsAppUrl, producerWhatsAppRaw } from '@/lib/whatsapp';
 
 export const dynamic = 'force-dynamic';
-export const metadata = { title: 'Your studio booking — Project 1' };
+export const metadata = { title: 'Your studio booking — KEE PRINCE BEATZ' };
 
 export default async function StudioConfirmPage({
   searchParams,

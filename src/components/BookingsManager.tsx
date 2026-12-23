@@ -72,7 +72,7 @@ export default function BookingsManager({ bookings }: { bookings: AdminBooking[]
     if (!b.phone) return '';
     const paid = b.status === 'deposit_paid' || b.status === 'confirmed';
     const text = [
-      `Hi ${b.name.split(' ')[0]}, this is ${settings.producer_name || 'the studio'} (${settings.studio_name || 'Project 1'}).`,
+      `Hi ${b.name.split(' ')[0]}, this is ${settings.producer_name || 'the studio'} (${settings.studio_name || 'KEE PRINCE BEATZ'}).`,
       paid
         ? `Your ${b.hours}h ${b.service_title} session on ${b.session_date} (${b.start_time}–${b.end_time}) is locked (Ref ${b.reference}). Balance due at the studio: ${money(b.balance)}.`
         : `We received your booking hold for ${b.hours}h ${b.service_title} on ${b.session_date} (${b.start_time}–${b.end_time}) — Ref ${b.reference}. Deposit to lock slot: ${money(b.deposit)}.`,

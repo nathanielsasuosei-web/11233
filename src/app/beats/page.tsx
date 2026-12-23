@@ -8,7 +8,7 @@ import { genres, listBeats } from '@/lib/queries';
 export const dynamic = 'force-dynamic';
 
 export const metadata: Metadata = {
-  title: 'All beats — Project 1',
+  title: 'All beats — KEE PRINCE BEATZ',
   description: 'Browse and preview every instrumental in the catalogue.',
 };
 

@@ -18,7 +18,7 @@ import {
 export const dynamic = 'force-dynamic';
 
 export const metadata: Metadata = {
-  title: 'Book studio time — Project 1',
+  title: 'Book studio time — KEE PRINCE BEATZ',
   description:
     'Recording, mixing and mastering sessions in Accra. Pick a slot, pay the deposit with Mobile Money, and your confirmation is emailed instantly.',
 };
@@ -84,7 +84,7 @@ export default async function StudioPage({
                   <a
                     href={buildWhatsAppUrl(
                       settings.whatsapp_number || settings.studio_phone || settings.momo_number,
-                      `Hi ${settings.producer_name || 'Producer'}, I want to book a studio session at ${settings.studio_name || 'Project 1'}.`,
+                      `Hi ${settings.producer_name || 'Producer'}, I want to book a studio session at ${settings.studio_name || 'KEE PRINCE BEATZ'}.`,
                       settings.whatsapp_country_code || '233',
                     )}
                     target="_blank"

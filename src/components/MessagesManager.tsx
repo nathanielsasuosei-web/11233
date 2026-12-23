@@ -72,7 +72,7 @@ export default function MessagesManager({ messages }: { messages: AdminMessage[]
           ? `Hi ${m.name.split(' ')[0]}, this is ${settings.producer_name || 'the studio'} regarding your studio booking (${m.reference || m.subject}).`
           : m.kind === 'order'
             ? `Hi ${m.name.split(' ')[0]}, this is ${settings.producer_name || 'the producer'} regarding your beat order (${m.reference || m.subject}).`
-            : `Hi ${m.name.split(' ')[0]}, thanks for your message ("${m.subject}") on ${settings.studio_name || 'Project 1'}.`;
+            : `Hi ${m.name.split(' ')[0]}, thanks for your message ("${m.subject}") on ${settings.studio_name || 'KEE PRINCE BEATZ'}.`;
     return buildWhatsAppUrl(m.phone, text, countryCode);
   }
 

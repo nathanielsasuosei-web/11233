@@ -47,7 +47,7 @@ export default function OrdersManager({ orders }: { orders: AdminOrder[] }) {
     const phone = o.phone || o.pay_phone || '';
     if (!phone) return '';
     const itemSummary = o.items.map((i) => `${i.beat_title} (${i.license})`).join(', ');
-    const text = `Hi ${(o.name || 'there').split(' ')[0]}, this is ${settings.producer_name || 'the producer'} (${settings.studio_name || 'Project 1'}) regarding your beat order ${o.reference}: ${itemSummary} (${money(o.total)}).`;
+    const text = `Hi ${(o.name || 'there').split(' ')[0]}, this is ${settings.producer_name || 'the producer'} (${settings.studio_name || 'KEE PRINCE BEATZ'}) regarding your beat order ${o.reference}: ${itemSummary} (${money(o.total)}).`;
     return buildWhatsAppUrl(phone, text, countryCode);
   }
 

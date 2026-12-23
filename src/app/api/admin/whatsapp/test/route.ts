@@ -9,7 +9,7 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: 'Not authorised' }, { status: 401 });
   }
 
-  const studio = getSetting('studio_name') || 'PROJECT 1';
+  const studio = getSetting('studio_name') || 'KEE PRINCE BEATZ';
   const producer = getSetting('producer_name') || 'Producer';
   const ref = `BK-TEST-${Date.now().toString(36).toUpperCase().slice(-4)}`;
   const origin = absoluteUrl(req, '');
@@ -30,7 +30,7 @@ export async function POST(req: Request) {
 
   upsertWebsiteMessage({
     name: studio,
-    email: getSetting('support_email') || 'hello@beatvault.gh',
+    email: getSetting('support_email') || 'konjorprince24@gmail.com',
     phone: wa.toPhone,
     subject: `🎙️ Test Booking & WhatsApp Alert — ${ref}`,
     body: message,

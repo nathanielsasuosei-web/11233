@@ -10,7 +10,7 @@ import { listUpcomingBookings } from '@/lib/studio';
 import { producerWhatsAppRaw, whatsappCountryCode, whatsappEnabled } from '@/lib/whatsapp';
 
 export const dynamic = 'force-dynamic';
-export const metadata = { title: 'Producer dashboard — Project 1' };
+export const metadata = { title: 'Producer dashboard — KEE PRINCE BEATZ' };
 
 export default function AdminHome() {
   const symbol = getSetting('currency_symbol') || 'GH₵';

@@ -77,7 +77,7 @@ export default function BookingReceipt({
   const producerPhone =
     settings.whatsapp_number || settings.studio_phone || settings.momo_number || '055 000 0000';
   const waText = [
-    `🎙️ *STUDIO BOOKING — ${settings.studio_name || 'PROJECT 1'}*`,
+    `🎙️ *STUDIO BOOKING — ${settings.studio_name || 'KEE PRINCE BEATZ'}*`,
     `*Ref:* ${booking.reference}`,
     `*Session:* ${booking.hours}h ${booking.service_title}`,
     `*When:* ${booking.session_date} · ${booking.start_time}–${booking.end_time}`,
